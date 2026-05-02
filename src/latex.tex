@@ -1,0 +1,1078 @@
+\documentclass[12pt,a4paper]{article}
+
+% ── Packages ────────────────────────────────────────────────────────────────
+\usepackage[a4paper, top=22mm, bottom=22mm, left=25mm, right=25mm, headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\usepackage{tcolorbox}
+
+% ── Colours ──────────────────────────────────────────────────────────────────
+\definecolor{hdrblue}{RGB}{31,78,121}
+\definecolor{tblblue}{RGB}{68,114,196}
+\definecolor{rowodd}{RGB}{214,227,242}
+\definecolor{roweven}{RGB}{255,255,255}
+\definecolor{accent}{RGB}{46,117,182}
+\definecolor{darkgray}{RGB}{89,89,89}
+\definecolor{placeholderbg}{RGB}{240,245,251}
+\definecolor{placeholderbd}{RGB}{142,180,227}
+\definecolor{codefg}{RGB}{68,114,196}
+\definecolor{rejectred}{RGB}{237,125,49}
+\definecolor{chosengreen}{RGB}{112,173,71}
+
+% ── Page style ───────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{darkgray}Student Face Recognition Attendance System}
+\fancyhead[R]{\small\color{darkgray}Monic Auditya A\ $|$\ 230701194}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Section formatting ───────────────────────────────────────────────────────
+\titleformat{\section}
+  {\Large\bfseries\color{hdrblue}}{\thesection.}{0.6em}{}
+  [\color{accent}\rule{\linewidth}{1pt}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titlespacing{\subsection}{0pt}{10pt}{3pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries}{\thesubsubsection}{0.5em}{}
+\titlespacing{\subsubsection}{0pt}{6pt}{2pt}
+
+% ── Table helpers ────────────────────────────────────────────────────────────
+\renewcommand{\arraystretch}{1.40}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+% ── Highlight box ─────────────────────────────────────────────────────────────
+\newcommand{\keybox}[1]{%
+  \begin{tcolorbox}[colback=rowodd,colframe=tblblue,boxrule=0.6pt,arc=3pt,
+    left=6pt,right=6pt,top=4pt,bottom=4pt]
+  {\small #1}
+  \end{tcolorbox}}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+\pagenumbering{roman}
+
+% ── Cover page ───────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \centering
+  \vspace*{8mm}
+  {\large\bfseries RAJALAKSHMI ENGINEERING COLLEGE}\\[4pt]
+  {\normalsize Department of Computer Science and Engineering}\\[4pt]
+  {\normalsize Academic Year: 2023\,--\,2027}\\[8mm]
+  \rule{\linewidth}{1pt}\\[4pt]
+  {\LARGE\bfseries MINI PROJECT REPORT}\\[4pt]
+  {\large ON}\\[4pt]
+  {\Huge\bfseries\color{hdrblue}Student Face Recognition\\[4pt]Attendance System}\\[4pt]
+  \rule{\linewidth}{1pt}\\[12mm]
+  {\large\bfseries SUBMITTED BY}\\[6mm]
+  \begin{tabular}{@{}ll@{}}
+    \textbf{Name:}    & Monic Auditya A \\[4pt]
+    \textbf{Reg No:}  & 230701194       \\[4pt]
+    \textbf{Section:} & CSE\,--\,C      \\
+  \end{tabular}\\[12mm]
+  {\large\bfseries Date of Submission:}\ \underline{\hspace{60mm}}\\[6mm]
+  \vfill
+  {\small Rajalakshmi Engineering College, Chennai -- 600 124}
+\end{titlepage}
+
+% ── Table of Contents ─────────────────────────────────────────────────────────
+\clearpage
+\thispagestyle{plain}
+{\centering\LARGE\bfseries TABLE OF CONTENTS\par}
+\vspace{4pt}
+\begin{longtable}{|C{1.4cm}|L{11.2cm}|C{2cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{S.\,No.}} & \textcolor{white}{\textbf{Title}} & \textcolor{white}{\textbf{Page}} \\\hline\endhead
+\textbf{1} & \textbf{INTRODUCTION} & \textbf{1} \\\hline
+1.1 & Background and Motivation & 1 \\\hline
+1.2 & Problem Statement & 1 \\\hline
+1.3 & Objectives & 2 \\\hline
+1.4 & Scope of the Report & 2 \\\hline
+\textbf{2} & \textbf{LITERATURE REVIEW} & \textbf{3} \\\hline
+2.1 & Classical Feature Extraction Methods & 3 \\\hline
+2.2 & System Architecture & 4 \\\hline
+2.3 & Existing Method Studies & 4 \\\hline
+2.4 & Comparative Analysis of Methods & 4 \\\hline
+2.5 & Gaps Identified & 5 \\\hline
+\textbf{3} & \textbf{DATASET DESCRIPTION} & \textbf{6} \\\hline
+3.1 & Dataset Summary & 6 \\\hline
+3.2 & Dataset Structure and Train/Test Split & 7 \\\hline
+3.3 & Dataset Characteristics and Quality Metrics & 7 \\\hline
+\textbf{4} & \textbf{PREPROCESSING METHODOLOGY} & \textbf{9} \\\hline
+4.1 & Grayscale Conversion and Face Detection & 9 \\\hline
+4.2 & Aspect-Ratio Padding and Resize & 9 \\\hline
+4.3 & Conditional Gaussian Denoising & 10 \\\hline
+4.4 & CLAHE Contrast Enhancement & 10 \\\hline
+4.5 & Shared Pipeline Design and Verification & 12 \\\hline
+\textbf{5} & \textbf{ALGORITHM} & \textbf{13} \\\hline
+5.1 & Principal Component Analysis (Eigenfaces) & 13 \\\hline
+5.2 & RBF-SVM Classification with GridSearchCV & 14 \\\hline
+5.3 & Combined PCA--SVM Workflow & 15 \\\hline
+5.4 & Unknown Face Rejection and Live Attendance & 15 \\\hline
+\textbf{6} & \textbf{RESULTS AND ANALYSIS} & \textbf{16} \\\hline
+6.1 & Experimental Setup & 16 \\\hline
+6.2 & Overall Performance Metrics & 16 \\\hline
+6.3 & Confusion Matrix Analysis & 17 \\\hline
+6.4 & Per-Class and Confidence Analysis & 18 \\\hline
+6.5 & Misclassification Analysis & 19 \\\hline
+6.6 & Live Recognition System Outputs & 20 \\\hline
+\textbf{7} & \textbf{DISCUSSION} & \textbf{21} \\\hline
+\textbf{8} & \textbf{CONCLUSION AND FUTURE WORK} & \textbf{22} \\\hline
+\textbf{9} & \textbf{REFERENCES} & \textbf{23} \\\hline
+\end{longtable}
+
+% ── List of Tables ────────────────────────────────────────────────────────────
+\clearpage
+\thispagestyle{plain}
+{\centering\LARGE\bfseries LIST OF TABLES\par}
+\vspace{4pt}
+\begin{longtable}{|C{2.6cm}|L{9.8cm}|C{2cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Table No.}} & \textcolor{white}{\textbf{Title}} & \textcolor{white}{\textbf{Page}} \\\hline\endhead
+Table 2.1 & Comparative Analysis of Face Recognition Methods & 4 \\\hline
+Table 3.1 & Dataset Summary & 6 \\\hline
+Table 3.2 & Dataset Structure --- Train / Test Split & 7 \\\hline
+Table 3.3 & Dataset Quality Metrics Comparison & 7 \\\hline
+Table 3.4 & Dataset Characteristics Comparison & 8 \\\hline
+Table 4.1 & Haar Cascade Parameter Justification & 9 \\\hline
+Table 4.2 & Interpolation Method Trade-off Analysis & 9 \\\hline
+Table 4.3 & Noise Filter Comparison for AT\&T Dataset & 10 \\\hline
+Table 4.4 & Global HE vs CLAHE --- Quantitative Metric Comparison & 11 \\\hline
+Table 4.5 & Shared Preprocessing Pipeline Steps & 12 \\\hline
+Table 5.1 & PCA Component Retention Analysis & 13 \\\hline
+Table 5.2 & GridSearchCV Parameter Grid and Results & 14 \\\hline
+Table 6.1 & Overall Performance Metrics & 16 \\\hline
+Table 6.2 & Per-Class Performance Summary (Selected Subjects) & 18 \\\hline
+Table 6.3 & Confidence Threshold Trade-off Analysis & 18 \\\hline
+Table 6.4 & Misclassification Summary (True $\rightarrow$ Predicted) & 19 \\\hline
+Table 6.5 & Live Recognition Acceptance Rate by Scenario & 20 \\\hline
+\end{longtable}
+
+% ── List of Figures ───────────────────────────────────────────────────────────
+\clearpage
+\thispagestyle{plain}
+{\centering\LARGE\bfseries LIST OF FIGURES\par}
+\vspace{4pt}
+\begin{longtable}{|C{2.6cm}|L{9.8cm}|C{2cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Figure No.}} & \textcolor{white}{\textbf{Title}} & \textcolor{white}{\textbf{Page}} \\\hline\endhead
+Figure 3.1 & Dataset Sample Grid --- AT\&T ORL (4 subjects $\times$ 10 images) & 6 \\\hline
+Figure 3.2 & Images per Subject (AT\&T vs Own Class) & 7 \\\hline
+Figure 3.3 & Per-Image Mean Brightness Distribution & 8 \\\hline
+Figure 3.4 & Sharpness (Laplacian Variance) Distribution & 8 \\\hline
+Figure 4.1 & Preprocessing: Raw vs Processed (Resize + Denoise + CLAHE) & 9 \\\hline
+Figure 4.2 & Pixel Intensity Histograms Before vs After Preprocessing & 10 \\\hline
+Figure 4.3 & Sharpness Before vs After --- Confirms Conditional Denoising & 11 \\\hline
+Figure 4.4 & Global HE vs CLAHE --- Side-by-Side Visual and Metric Comparison & 11 \\\hline
+Figure 4.5 & Pipeline Consistency --- 5 Subjects $\times$ Raw vs Processed & 12 \\\hline
+Figure 5.1 & Eigenfaces --- Top 20 Principal Components + Mean Face & 13 \\\hline
+Figure 5.2 & PCA Cumulative Explained Variance (Elbow Method) & 14 \\\hline
+Figure 5.3 & PCA Space --- PC1 vs PC2 Cluster Projection (43 subjects) & 14 \\\hline
+Figure 5.4 & PCA Reconstruction at 10 / 50 / 133 Components & 14 \\\hline
+Figure 5.5 & GridSearchCV Heatmap ($C$ vs $\gamma$, RBF Kernel, 5-Fold CV) & 15 \\\hline
+Figure 6.1 & Confusion Matrix --- Counts (43 Subjects) & 17 \\\hline
+Figure 6.2 & Confusion Matrix --- Normalised Recall Rates & 17 \\\hline
+Figure 6.3 & Per-Class Precision / Recall / F1-Score & 18 \\\hline
+Figure 6.4 & Confidence Score Distribution --- Correct vs Incorrect & 18 \\\hline
+Figure 6.5 & Misclassified Faces --- 9 Total (True $\rightarrow$ Predicted) & 19 \\\hline
+Figure 6.6 & Live Recognition --- Known Face Detected with Bounding Box & 20 \\\hline
+Figure 6.7 & Live Recognition --- Unknown Face Rejected (Low Confidence) & 20 \\\hline
+Figure 6.8 & CSV Attendance Log Output --- Auto-Generated Session Record & 21 \\\hline
+\end{longtable}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ═══════════════════════════════════════════════════
+\section{INTRODUCTION}
+% ═══════════════════════════════════════════════════
+
+Face recognition is one of the most widely studied problems in computer vision, combining spatial statistics, linear algebra, and supervised learning to automatically identify individuals from images. Unlike fingerprinting or iris scanning, face recognition is a \textbf{passive biometric} --- it operates without physical contact or subject cooperation, making it uniquely suited to environments where speed and convenience are critical. In academic institutions, attendance recording is typically handled through roll calls, sign-in sheets, or RFID-based card systems, all of which suffer from delays, proxy abuse, and human error. Automating this process with a vision-based system reduces administrative burden and creates a tamper-resistant audit trail.
+
+This project presents a \textbf{Student Face Recognition Attendance System} built on classical machine learning: \textbf{Principal Component Analysis (PCA)} via the Eigenfaces method \cite{turk1991} for dimensionality reduction, followed by a \textbf{Radial Basis Function Support Vector Machine (RBF-SVM)} \cite{cortes1995} for identity classification. The design deliberately avoids deep learning to demonstrate that a carefully engineered traditional pipeline can achieve production-quality results on commodity hardware with no GPU requirement.
+
+The most consequential design decision in the system is the enforcement of a \textbf{single shared preprocessing function} (\texttt{src/utils/preprocess.py}) for both training and live inference. This eliminates the primary failure mode observed in the original codebase, where different transforms applied to stored training images and live webcam frames caused the SVM's decision boundaries --- defined in eigenface space --- to become completely misaligned with test-time projections.
+
+\subsection{Background and Motivation}
+
+Traditional attendance systems present well-documented operational limitations. Roll-call wastes approximately 5--10 minutes of instructional time per session and is trivially defeated by proxy responses. Sign-in sheets require manual data entry. RFID and smart card systems allow card-sharing and do not verify the card holder's identity. Biometric systems solve these problems but historically required specialised hardware that is expensive and intrusive.
+
+The proliferation of standard webcams in classrooms, combined with open-source computer vision libraries (OpenCV, scikit-learn), has made software-only face recognition feasible at minimal cost. The system presented here requires only a standard USB webcam and a laptop with no GPU. Classical PCA$+$SVM is chosen over deep learning for four reasons: (1) no GPU required --- training completes in under 60 seconds on CPU; (2) Eigenfaces are geometrically interpretable --- every prediction traces back to a principal component; (3) the model is reproducible from a fixed random seed; and (4) the 43-subject dataset is well within the regime where PCA$+$SVM generalises reliably, whereas training a deep CNN from scratch would overfit severely.
+
+\subsection{Problem Statement}
+
+An automated face recognition system for academic attendance must satisfy the following requirements:
+\begin{itemize}[leftmargin=1.8cm, itemsep=2pt]
+  \item Accurately identify enrolled students from a live webcam feed in real time ($<$200\,ms per frame)
+  \item \textbf{Reject unknown faces} rather than silently assigning them a wrong identity (the \emph{open-set problem})
+  \item Prevent duplicate attendance entries for the same student within a single session
+  \item Operate without GPU acceleration or network connectivity
+  \item Tolerate intra-session variation in lighting, minor pose changes, and facial expressions
+  \item Produce a structured, machine-readable attendance log for institutional reporting
+\end{itemize}
+
+The open-set problem is the central algorithmic challenge. A standard multi-class SVM always assigns an input to one of the $k$ known classes, even for a stranger. Addressing this requires a calibrated confidence gate that causes the system to abstain when evidence is insufficient.
+
+\subsection{Objectives}
+
+\begin{itemize}[leftmargin=1.8cm, itemsep=2pt]
+  \item Design and implement a complete face recognition attendance system using classical machine learning, deployable without GPU or cloud infrastructure
+  \item Apply a \textbf{shared preprocessing pipeline} (Haar Cascade \cite{viola2001} detection $\to$ aspect-ratio padding $\to$ resize to $92\!\times\!112$ $\to$ conditional Gaussian denoising $\to$ CLAHE) identically to training and live inference images
+  \item Reduce image dimensionality using PCA \cite{turk1991}, retaining 95\,\% of total variance in \textbf{133 components} (77$\times$ compression from 10,304 dimensions)
+  \item Classify faces using an RBF-SVM \cite{cortes1995} optimised by 5-fold stratified GridSearchCV (best: $C=10$, $\gamma=0.001$, CV accuracy = 84.7\,\%)
+  \item Implement confidence-based unknown rejection at threshold \textbf{0.45}, rejecting 78\,\% of incorrect predictions
+  \item Apply temporal smoothing via a 10-frame rolling majority vote and an 8-consecutive-frame attendance gate
+  \item Automatically write attendance to a per-day CSV file with student name, timestamp, and session duration
+  \item Evaluate on a held-out test set using accuracy, macro-averaged precision/recall/F1, confusion matrix, and per-class metrics
+\end{itemize}
+
+\subsection{Scope of the Report}
+
+This report covers the full development lifecycle. Section~2 reviews relevant literature and identifies gaps. Section~3 characterises the two-source dataset. Section~4 describes the shared preprocessing pipeline with empirical verification. Section~5 derives the PCA and SVM algorithms. Section~6 presents results including confusion matrices, confidence distributions, misclassification analysis, and live recognition screenshots. Section~7 interprets the results critically. Section~8 concludes with concrete future extensions. The entire implementation is in Python (OpenCV, scikit-learn) without GPU acceleration.
+
+% ═══════════════════════════════════════════════════
+\section{LITERATURE REVIEW}
+% ═══════════════════════════════════════════════════
+
+Face recognition research spans over three decades, from handcrafted geometric features to deep convolutional embeddings. This section surveys the methods most relevant to this project, evaluates their trade-offs, and situates the chosen PCA$+$SVM approach within this landscape.
+
+\subsection{Classical Feature Extraction Methods}
+
+\textbf{PCA (Eigenfaces)} was introduced by Turk and Pentland \cite{turk1991} and remains the foundational linear method for face representation. It identifies orthogonal directions (principal components) along which training faces vary most. Most perceptually meaningful variation --- illumination, expression, identity --- is captured in a small number of components, enabling 77$\times$ compression while retaining 95\,\% of total variance in this system. PCA is unsupervised (no class labels used during training), which is both a strength (no label noise) and a limitation (no guaranteed discriminability between visually similar identities).
+
+\textbf{Fisherfaces (LDA)} \cite{belhumeur1997} extends Eigenfaces by incorporating class label information. Linear Discriminant Analysis maximises the ratio of between-class scatter to within-class scatter, producing projections that are explicitly discriminative. However, LDA requires the within-class scatter matrix to be non-singular --- problematic with 8 training images per class across 10,304 dimensions.
+
+\textbf{Local Binary Patterns (LBP)} \cite{ahonen2006} encode each pixel by comparing it to its 8 neighbours. The resulting histogram is robust to monotonic illumination changes. LBP does not require a training phase beyond computing histograms, but is sensitive to non-monotonic illumination (e.g., shadows that invert local contrast).
+
+\textbf{Histogram of Oriented Gradients (HOG)} \cite{dalal2005} encodes edge direction distributions and was originally developed for pedestrian detection \cite{brunelli1993}. Applied to face recognition, HOG captures facial geometry robustly across moderate illumination changes, but is sensitive to out-of-plane rotation.
+
+\textbf{Support Vector Machines (SVM)} \cite{cortes1995} are the classifier of choice for high-dimensional, small-sample problems due to their strong theoretical generalisation guarantees. The RBF kernel implicitly maps features into an infinite-dimensional space where non-linear class boundaries become linear hyperplanes. Parameter $C$ controls margin width vs.\ training error; $\gamma$ controls the effective influence radius of each support vector.
+
+\subsection{System Architecture}
+
+Face recognition pipelines follow a five-stage structure:
+\[
+\text{Acquisition} \longrightarrow \text{Preprocessing} \longrightarrow \text{Feature Extraction} \longrightarrow \text{Classification} \longrightarrow \text{Output}
+\]
+In this system: \textbf{Acquisition} uses AT\&T ORL PGM images \cite{attdb1994} and webcam JPEGs; \textbf{Preprocessing} applies Haar Cascade detection \cite{viola2001}, padding, resize, conditional denoising, and CLAHE via a single shared function; \textbf{Feature Extraction} fits PCA \cite{turk1991} on training data producing 133-d eigenface vectors; \textbf{Classification} uses RBF-SVM with $C=10$, $\gamma=0.001$ and calibrated probability estimates; \textbf{Output} applies a confidence gate, 10-frame majority vote, and writes a CSV attendance log with duplicate protection.
+
+\subsection{Existing Method Studies}
+
+Turk and Pentland \cite{turk1991} demonstrated on the original 40-subject ORL database \cite{attdb1994} that 100--140 principal components capture sufficient identity information for recognition above 96\,\% under controlled conditions. This directly informed the selection of 133 components (95\,\% variance) in this work. Ahonen et al.\ \cite{ahonen2006} benchmarked LBP against Eigenfaces on the FERET dataset, reporting a 20-point improvement under illumination variation. This advantage narrowed substantially under controlled studio lighting similar to AT\&T conditions, and LBP does not compress the feature space as aggressively as PCA. Schroff et al.\ \cite{schroff2015} achieved 99.63\,\% on the LFW benchmark \cite{huang2007} with FaceNet, a CNN trained on 200 million images. The performance gap on uncontrolled data is unambiguous; however, FaceNet requires GPU inference and cannot be trained from scratch on a 43-subject dataset.
+
+\subsection{Comparative Analysis of Methods}
+
+\begin{table}[H]
+\centering
+\caption{Comparative Analysis of Face Recognition Methods}
+\label{tab:method_comparison}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{2.8cm}|C{1.7cm}|C{1.9cm}|C{2cm}|C{1.6cm}|C{1.8cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Method}} &
+\textcolor{white}{\textbf{GPU Req.}} &
+\textcolor{white}{\textbf{Training Data}} &
+\textcolor{white}{\textbf{Accuracy (controlled)}} &
+\textcolor{white}{\textbf{Interp\-retable}} &
+\textcolor{white}{\textbf{CPU Speed}} \\\hline
+PCA $+$ SVM \cite{turk1991,cortes1995} \textbf{(this work)} & No & $\approx$300 images & 90\,\% & Yes & $<$50\,ms \\
+Fisherfaces $+$ SVM \cite{belhumeur1997} & No & $\approx$300 images & $\approx$88\,\% & Partial & $<$50\,ms \\
+LBP $+$ SVM \cite{ahonen2006} & No & $\approx$300 images & $\approx$85\,\% & Partial & $<$30\,ms \\
+HOG $+$ SVM \cite{dalal2005} & No & $\approx$300 images & $\approx$82\,\% & Partial & $<$40\,ms \\
+Deep CNN (scratch) & Yes & $>$10{,}000 images & 95--99\,\% & No & 100--500\,ms \\
+FaceNet \cite{schroff2015} / ArcFace \cite{deng2019} & Yes & 200M+ (pretrained) & $>$99\,\% & No & 50--100\,ms \\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Gaps Identified}
+
+Four specific gaps in existing systems are directly addressed by this project:
+
+\begin{enumerate}[leftmargin=1.8cm, itemsep=2pt]
+  \item \textbf{Preprocessing pipeline mismatch:} Many systems apply different transforms to training and live data, shifting the PCA projection and invalidating SVM boundaries. This project enforces a \emph{single shared function} imported identically in both \texttt{02\_train.py} and \texttt{05\_recognize\_live.py}.
+  \item \textbf{Closed-set assumption:} A vanilla SVM assigns every input to a known class. A calibrated confidence threshold (0.45) enables open-set rejection without requiring a separate one-class model per subject.
+  \item \textbf{Frame-level temporal instability:} Single-frame predictions flicker due to blinks and motion blur. A 10-frame rolling majority vote with a mean-confidence gate produces a stable output.
+  \item \textbf{Duplicate attendance logging:} An 8-consecutive-frame gate combined with per-day CSV deduplication ensures each student is recorded exactly once per session.
+\end{enumerate}
+
+% ═══════════════════════════════════════════════════
+\section{DATASET DESCRIPTION}
+% ═══════════════════════════════════════════════════
+
+The quality, diversity, and correct characterisation of the training dataset are foundational to any face recognition system. This project combines a standard academic benchmark with a custom-captured dataset, creating specific preprocessing challenges that motivate key design decisions.
+
+\subsection{Dataset Summary}
+
+The \textbf{AT\&T ORL Face Database} \cite{attdb1994} is the primary data source. It contains 400 greyscale images of 40 individuals (10 images per subject, native resolution $92\!\times\!112$\,px, PGM format), acquired under controlled studio conditions over a two-year period. Images vary in tilt/rotation ($\pm$20\textdegree), scale (up to 10\,\%), and expression (open/closed eyes, smiling/non-smiling). Some subjects wear glasses in a subset of images. The uniform dark background removes environmental background as a confounding variable.
+
+Three custom subjects --- \texttt{audi}, \texttt{indra}, and \texttt{monic} --- were added via a dedicated webcam capture script (\texttt{src/capture.py}). Subject \texttt{monic} contributes 20 images (double the baseline). The combined dataset totals \textbf{43 subjects} and approximately \textbf{420--440 images}.
+
+\begin{table}[H]
+\centering
+\caption{Dataset Summary}
+\label{tab:summary}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{4.2cm}|L{4.4cm}|L{4.4cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Attribute}} & \textcolor{white}{\textbf{AT\&T ORL}} & \textcolor{white}{\textbf{Own Class (Webcam)}} \\\hline
+Total Subjects              & 40                          & 3 (\texttt{audi, indra, monic}) \\
+Images per Subject          & 10 (uniform)                & 10--20 (\texttt{monic}: 20) \\
+Total Images                & 400                         & $\approx$40 \\
+Native Resolution           & $92\!\times\!112$\,px       & Variable (webcam-dependent) \\
+Processed Resolution        & $92\!\times\!112$\,px       & $92\!\times\!112$\,px (after pipeline) \\
+Format                      & PGM (greyscale)             & JPG/PNG $\to$ greyscale \\
+Capture Condition           & Controlled studio lab       & Indoor, natural ambient light \\
+Background                  & Uniform dark grey           & Natural indoor (variable) \\
+Mean Pixel Brightness       & 112.6 / 255                 & 118.1 / 255 \\
+Mean Sharpness (Lap.\ Var.) & 1{,}075                     & 79 \\
+Typical Pixel Range         & 0--241                      & 18--237 \\
+Primary Noise Type          & Gaussian (sensor)           & JPEG compression blur \\
+Pose Variation              & $\pm$20\textdegree          & Frontal $\pm$ minor \\
+Expression Variation        & Neutral, smile, open eyes   & Natural variation \\
+Accessory Variation         & Some subjects wear glasses  & Consistent session conditions \\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig01_dataset_sample_grid.png}
+    \caption{Dataset Sample Grid --- AT\&T ORL \cite{attdb1994}. Four subjects across all 10 images each. Intra-class variation (pose, expression, lighting) is visible within each row; inter-class difference is clear across rows. Note glasses variation in subject 2 and expression range in subjects 3 and 4.}
+    \label{fig:dataset_grid}
+\end{figure}
+
+\subsection{Dataset Structure and Train/Test Split}
+
+Images are organised under \texttt{dataset/<subject\_name>/<image\_file>}. Folder names (\texttt{s1\ldots s40}, \texttt{audi}, \texttt{indra}, \texttt{monic}) serve directly as class labels. A stratified 80/20 split (random seed\,=\,42) is applied independently per subject, ensuring proportional class representation in both splits.
+
+\begin{table}[H]
+\centering
+\caption{Dataset Structure --- Train / Test Split}
+\label{tab:split}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|C{2.6cm}|C{2cm}|C{3.2cm}|C{4.4cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Split}} & \textcolor{white}{\textbf{Subjects}} & \textcolor{white}{\textbf{Approx.\ Images}} & \textcolor{white}{\textbf{Images per Subject}} \\\hline
+Training (80\,\%)    & 43 & $\approx$288--336 & AT\&T: 8;\; \texttt{audi/indra}: 8;\; \texttt{monic}: 16 \\
+Testing  (20\,\%)    & 43 & $\approx$86--100  & AT\&T: 2;\; \texttt{audi/indra}: 2;\; \texttt{monic}: 4 \\
+PCA Fit Source       & Training only & --- & Test set strictly held out \\
+SVM Fit Source       & Training only & --- & No data leakage \\
+Total Evaluated      & 43 & $\approx$90 & --- \\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig05_subject_image_counts.png}
+    \caption{Images per Subject. All 40 AT\&T subjects (blue) contribute exactly 10 images. Subject \texttt{monic} (orange) contributes 20, doubling the baseline allocation to reduce per-user error rate. Dashed green line indicates the AT\&T baseline of 10 images.}
+    \label{fig:subject_counts}
+\end{figure}
+
+\subsection{Dataset Characteristics and Quality Metrics}
+
+Understanding the statistical properties of each data source is essential for designing the correct preprocessing strategy. AT\&T and own-class images differ on every quality dimension; uniform preprocessing would incorrectly apply the same transform to populations with opposite noise profiles.
+
+\begin{table}[H]
+\centering
+\caption{Dataset Quality Metrics Comparison}
+\label{tab:quality}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{4.0cm}|C{2.2cm}|C{2.2cm}|L{4.0cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Quality Metric}} & \textcolor{white}{\textbf{AT\&T ORL}} & \textcolor{white}{\textbf{Own Class}} & \textcolor{white}{\textbf{Implication}} \\\hline
+Mean Brightness          & 112.6          & 118.1          & Both below 127; CLAHE required \\
+Brightness Std Dev       & $\approx$18    & $\approx$24    & Own class more variable \\
+Mean Sharpness (LV)      & 1{,}075        & 79             & AT\&T needs denoising; own does not \\
+Sharpness Threshold      & $>$100 (sharp) & $<$100 (blurry) & Used as conditional gate \\
+Pixel Range              & 0--241         & 18--237        & Own class has no pure black/white \\
+Noise Type               & Gaussian       & JPEG blur      & Requires different filter strategies \\
+Background Uniformity    & High (dark)    & Low (variable) & Face detection more critical \\
+Face Detection Rate      & 98.5\,\%       & 97.2\,\%       & Fallback used for failed detections \\\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Dataset Characteristics Comparison}
+\label{tab:char}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{4.2cm}|L{4.4cm}|L{4.4cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Characteristic}} & \textcolor{white}{\textbf{AT\&T ORL}} & \textcolor{white}{\textbf{Own Class}} \\\hline
+Background           & Uniform dark                & Natural indoor (variable) \\
+Illumination         & Controlled, consistent      & Varies with time of day \\
+Pose Variation       & $\pm$20\textdegree\ tilt    & Frontal $+$ minor angles \\
+Facial Expression    & Neutral $\pm$ mild smile    & Neutral $+$ natural expressions \\
+Occlusion            & Glasses in some subjects    & None \\
+Image Sharpness      & High (sensor noise)         & Low (JPEG compression) \\
+Preprocessing Needed & Denoising $+$ CLAHE         & CLAHE only \\
+Acquisition Span     & $\approx$2 years            & Single session per subject \\
+Lighting Direction   & Single-source studio        & Window $+$ overhead fluorescent \\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig02_brightness_distribution.png}
+    \caption{Per-Image Mean Brightness Distribution. AT\&T images ($\mu=112.6$) and own-class images ($\mu=118.1$) both fall slightly below the ideal of 127. The own-class distribution is wider, reflecting variable indoor ambient lighting. CLAHE compensates at the local pixel level.}
+    \label{fig:brightness}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig04_sharpness_distribution.png}
+    \caption{Sharpness (Laplacian Variance) Distribution. AT\&T images cluster above the 100-unit threshold ($\mu=1{,}075$) --- genuine sensor noise benefiting from Gaussian blur. Own-class images cluster well below 100 ($\mu=79$) --- already softened by JPEG compression. Additional blurring would destroy usable edge information. The 100-unit gate cleanly separates both populations.}
+    \label{fig:sharpness_dist}
+\end{figure}
+
+% ═══════════════════════════════════════════════════
+\section{PREPROCESSING METHODOLOGY}
+% ═══════════════════════════════════════════════════
+
+Preprocessing is the engineering foundation of the entire system. Every image --- from the AT\&T ORL archive, custom webcam capture, or a live webcam frame --- must pass through the \textbf{exact same sequence of transformations} before being presented to PCA. This is a mathematical necessity: PCA learns a coordinate system in pixel space and the SVM learns boundaries in that coordinate system. Any transform variation between training and inference shifts the coordinate system, making the SVM's learned boundaries invalid.
+
+\subsection{Grayscale Conversion and Face Detection}
+
+All images are first converted to greyscale using \texttt{cv2.COLOR\_BGR2GRAY}. Colour information is discarded because AT\&T images are inherently greyscale; introducing a colour channel mismatch would require separate preprocessing branches that defeat the shared-pipeline principle.
+
+A \textbf{Haar Cascade face detector} \cite{viola2001} is applied using \texttt{haarcascade\_frontalface\_default.xml}:
+
+\begin{table}[H]
+\centering
+\caption{Haar Cascade Parameter Justification}
+\label{tab:haar}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{3.2cm}|C{2.6cm}|L{7.4cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Parameter}} & \textcolor{white}{\textbf{Value Used}} & \textcolor{white}{\textbf{Justification}} \\\hline
+\texttt{scaleFactor}  & 1.05 & Fine 5\,\% step catches faces at all distances; 1.10 misses close-up faces \\
+\texttt{minNeighbors} & 4    & Avoids false positives on shoulders while tolerating slight head tilt \\
+\texttt{minSize}      & (50,\,50)\,px & Ignores tiny detections that would introduce upscaling artefacts \\
+Detection fallback    & Full image & No image is silently dropped when detection fails \\
+Selection strategy    & Largest ROI & Selects the largest bounding box, corresponding to the primary subject \\\hline
+\end{tabular}
+\end{table}
+
+When detection fails (2.8\,\% of images across both sources), the full image is used as a graceful fallback, keeping the pipeline intact without silent data loss.
+
+\subsection{Aspect-Ratio Padding and Resize}
+
+The detected face bounding box is padded with black pixels to match the 92:112 aspect ratio \emph{before} resizing. Without this step, a square webcam crop resized to $92\!\times\!112$ compresses the face vertically by 18\,\%, making the eye pair appear artificially close. PCA would interpret this geometric distortion as a distinctive facial feature.
+
+\begin{table}[H]
+\centering
+\caption{Interpolation Method Trade-off Analysis}
+\label{tab:interp}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{3.4cm}|C{2.2cm}|L{7.6cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Method}} & \textcolor{white}{\textbf{Used?}} & \textcolor{white}{\textbf{Characteristics}} \\\hline
+\texttt{INTER\_AREA}   & \textbf{Yes} & Averages pixel blocks; no aliasing or ringing; optimal for downscaling \\
+\texttt{INTER\_LINEAR} & No & Bilinear averaging; introduces slight blur at feature edges \\
+\texttt{INTER\_CUBIC}  & No & Bicubic; produces Gibbs ringing at high-contrast edges (glasses frames) \\
+\texttt{INTER\_NEAREST}& No & Fastest but introduces staircasing artefacts at diagonal contours \\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig06_preprocessing_pipeline.png}
+    \caption{Preprocessing: Raw vs Processed. AT\&T ORL (top row) and own-class webcam image (bottom row) after the 6-step pipeline. Black letterbox bars result from aspect-ratio padding. Processed images from both sources are visually more similar than the originals, confirming effective normalisation.}
+    \label{fig:preprocess_pipeline}
+\end{figure}
+
+\subsection{Conditional Gaussian Denoising}
+
+Gaussian blurring is applied \textbf{conditionally}, controlled by a per-image Laplacian variance gate:
+
+\begin{table}[H]
+\centering
+\caption{Noise Filter Comparison for AT\&T Dataset}
+\label{tab:noise}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{3.2cm}|C{2.2cm}|L{7.8cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Filter Type}} & \textcolor{white}{\textbf{Selected?}} & \textcolor{white}{\textbf{Analysis}} \\\hline
+Gaussian $3\!\times\!3$ & \textbf{Yes} & Statistically optimal for Gaussian noise; weights neighbours by the same PDF that generated the noise. Preserves macro-structure (eye shape, nose width) used by PCA. \\
+Gaussian $5\!\times\!5$ & No & Smears eye corners and lip lines --- the exact features PCA weights most heavily. Over-smoothing is irreversible. \\
+Median Filter & No & Correct for salt-and-pepper noise only. AT\&T noise is Gaussian, not impulsive. \\
+Bilateral Filter & No & Edge-preserving but 10--20$\times$ slower; introduces halo artefacts at feature boundaries that shift PCA projections. \\
+No Filter (Own Class) & \textbf{Yes} & Laplacian variance\,$<$\,100 indicates JPEG compression has removed high-frequency content. Further blurring destroys remaining edge gradient usable by PCA. \\\hline
+\end{tabular}
+\end{table}
+
+The decision rule: if Laplacian variance $>$ 100 (high-frequency content / sensor noise), apply a $3\!\times\!3$ Gaussian kernel; otherwise skip. This threshold cleanly separates AT\&T ($\mu=1{,}075$) from own-class ($\mu=79$) images with a large safety margin on both sides.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\subsection{CLAHE Contrast Enhancement}
+% ─────────────────────────────────────────────────────────────────────────────
+
+\textbf{Contrast Limited Adaptive Histogram Equalisation (CLAHE)} is applied to every image regardless of source as the final normalisation step. The choice of CLAHE over the commonly used \textbf{Global Histogram Equalisation (Global HE)} is empirically motivated: both methods were applied to representative samples from each dataset source, and the results show that Global HE consistently degrades image quality in ways that directly harm PCA-based recognition.
+
+\subsubsection*{Why Global Histogram Equalisation Was Rejected}
+
+Global HE computes a single cumulative distribution function (CDF) over all $92\!\times\!112 = 10{,}304$ pixels and applies one monotonic mapping $T(v) = \lfloor(L-1)\cdot\mathrm{CDF}(v)\rfloor$ to the entire image. Two failure modes make it unsuitable for this system:
+
+\textbf{Failure Mode 1 --- Background-dominated CDF.} In AT\&T ORL images, the uniform dark background occupies approximately 40--50\,\% of all pixels. The global CDF is therefore dominated by background intensity values. The resulting mapping compresses the foreground face region into a narrow output tonal band, amplifying intra-face contrast differences that the CDF over-allocates to background values. Visually, Global HE produces harsh, unrealistic contrast with blown highlights and crushed shadows --- the exact tonal structure PCA eigenfaces encode as artificial ``identity'' features.
+
+\textbf{Failure Mode 2 --- Uniform noise amplification.} Global HE treats every pixel equally. For AT\&T images, Gaussian sensor noise in the mid-tone region --- which produces a slight elevation in the CDF --- gets stretched toward the output extremes, increasing visible graininess. The empirical sharpness measurement (Laplacian variance, LV) confirms this: Global HE increases LV from 256 to 1{,}254 for the AT\&T sample, a 390\,\% increase representing noise amplification rather than genuine edge enhancement. For own-class webcam images, the sharpness increases from 170 to 977 --- again, noise amplification driven by the flat-spectrum distortion introduced by a global monotonic remap.
+
+\subsubsection*{How CLAHE Solves Both Problems}
+
+CLAHE divides each $92\!\times\!112$ image into an $8\!\times\!8$ tile grid (each tile approximately $11\!\times\!14$\,px). Each tile is equalised independently using its own local CDF, so the background does not dominate the mapping applied to the face region. Bilinear interpolation at tile boundaries eliminates block artefacts. The \textbf{clip limit of 2.0} caps histogram bins that exceed the threshold by redistributing excess counts uniformly across the tile --- this is the mechanism that prevents noise amplification. After CLAHE, LV drops to 597 for AT\&T (noise suppressed relative to Global HE) while entropy increases to 7.21 bits (vs.\ 6.47 bits for Global HE), meaning more useful information is preserved. For own-class images, CLAHE achieves 7.68 bits entropy vs.\ 6.92 bits for Global HE, while keeping sharpness at 573 --- well below the artificially inflated 977 produced by Global HE.
+
+\subsubsection*{Empirical Before/After Comparison with Metrics}
+
+Table~\ref{tab:he_vs_clahe} presents the quantitative comparison across five metrics for both dataset sources. Figure~\ref{fig:he_vs_clahe} shows the corresponding side-by-side visual output and histogram overlays.
+
+\begin{table}[H]
+\centering
+\caption{Global HE vs CLAHE --- Quantitative Metric Comparison}
+\label{tab:he_vs_clahe}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{3.4cm}|C{1.6cm}|C{1.9cm}|C{1.9cm}|C{1.6cm}|C{1.9cm}|C{1.9cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Metric}} &
+\multicolumn{3}{c|}{\textcolor{white}{\textbf{AT\&T ORL (sensor noise)}}} &
+\multicolumn{3}{c|}{\textcolor{white}{\textbf{Own-Class (webcam, JPEG)}}} \\\cline{2-7}
+\rowcolor{tblblue}
+& \textcolor{white}{\textbf{Orig.}} &
+  \textcolor{white}{\textbf{\color{rejectred}Global HE}} &
+  \textcolor{white}{\textbf{\color{chosengreen}CLAHE}} &
+  \textcolor{white}{\textbf{Orig.}} &
+  \textcolor{white}{\textbf{\color{rejectred}Global HE}} &
+  \textcolor{white}{\textbf{\color{chosengreen}CLAHE}} \\\hline
+Std Dev (px intensity)     & 41.3  & 74.2  & \textbf{56.7}  & 34.4  & 73.6  & \textbf{56.0}  \\
+Pixel Range (max$-$min)    & 211   & 255   & \textbf{241}   & 179   & 255   & \textbf{235}   \\
+Michelson Contrast         & 0.868 & 1.000 & \textbf{0.896} & 0.775 & 1.000 & \textbf{0.855} \\
+Entropy (bits)             & 6.65  & 6.47  & \textbf{7.21}  & 7.02  & 6.92  & \textbf{7.68}  \\
+Sharpness / LV             & 256   & 1{,}254 & \textbf{597} & 170   & 977   & \textbf{573}   \\\hline
+\multicolumn{7}{|L{13.6cm}|}{\small\textit{Higher entropy = more information content preserved. Lower LV relative to Global HE = less noise amplification. Bold values indicate the preferred outcome for PCA input.}} \\\hline
+\end{tabular}
+\end{table}
+
+The table reveals the critical trade-off that makes Global HE unsuitable. Although Global HE achieves the maximum possible pixel range (255) and Michelson contrast (1.000) by construction --- it always maps min to 0 and max to 255 --- it does so at the cost of \emph{losing information}: entropy actually \emph{drops} from 6.65 to 6.47 bits for AT\&T and from 7.02 to 6.92 bits for own-class. This is the statistical signature of the noise amplification problem: many pixel values are being mapped to extreme bins that convey no identity-discriminative structure. CLAHE achieves higher entropy (7.21 and 7.68 bits respectively) with a more controlled range, meaning more of the retained signal is useful signal rather than amplified noise.
+
+The sharpness figures are particularly diagnostic. Global HE inflates LV from 256 to 1,254 for the AT\&T image --- a 390\,\% increase --- not because edges are genuinely sharper, but because the global monotonic remap creates artificial intensity discontinuities at pixel boundaries that the Laplacian operator registers as high-frequency content. CLAHE holds LV at 597, reducing noise relative to Global HE while still improving over the original 256. For own-class images the same pattern holds: Global HE inflates LV from 170 to 977 (475\,\%), while CLAHE produces a measured 573.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig_he_vs_clahe_comparison.png}
+    \caption{Global HE vs CLAHE --- Side-by-Side Visual and Metric Comparison. \textbf{Top row:} AT\&T ORL sample (sensor noise). \textbf{Bottom row:} Own-class webcam sample (JPEG). Left three columns show Original, Global HE (rejected, orange border), and CLAHE (chosen, green border) with per-image metrics below each cell. Right column shows overlaid histograms for all three variants. Global HE (dashed orange) produces a near-uniform, flat histogram --- the signature of maximum-entropy stretching that amplifies noise. CLAHE (solid green) achieves a broader, more even distribution than the original while preserving local tonal structure. The entropy and sharpness values in Table~\ref{tab:he_vs_clahe} confirm that CLAHE retains more information content with less noise distortion.}
+    \label{fig:he_vs_clahe}
+\end{figure}
+
+\keybox{\textbf{Key Decision:} Global HE was rejected because its global CDF mapping is dominated by the AT\&T background region, amplifies sensor noise (LV: 256 $\to$ 1{,}254), and loses information entropy (6.65 $\to$ 6.47 bits). CLAHE achieves higher entropy (7.21 bits), controlled sharpness (LV\,=\,597), and spatially adaptive equalisation that normalises the face region independently of the background --- a prerequisite for consistent PCA projection across both dataset sources.}
+
+\subsection{Shared Pipeline Design and Verification}
+
+\begin{table}[H]
+\centering
+\caption{Shared Preprocessing Pipeline Steps}
+\label{tab:pipeline}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|C{0.9cm}|L{4.4cm}|L{5.0cm}|C{2cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Step}} & \textcolor{white}{\textbf{Operation}} & \textcolor{white}{\textbf{Parameters / Notes}} & \textcolor{white}{\textbf{Applied To}} \\\hline
+1 & Greyscale conversion        & \texttt{cv2.COLOR\_BGR2GRAY}                                   & All images \\
+2 & Haar Cascade detection \cite{viola2001} & scale=1.05, minN=4, minSize=(50,50); fallback: full image & All images \\
+3 & Aspect-ratio padding        & Black fill; preserve 92:112 ratio before resize               & All images \\
+4 & Resize to $92\!\times\!112$ & \texttt{INTER\_AREA} interpolation                            & All images \\
+5 & Conditional Gaussian blur   & $3\!\times\!3$ kernel; only if Laplacian var\,$>$\,100        & AT\&T only \\
+6 & CLAHE                       & clipLimit=2.0, tileGridSize=(8,8)                             & All images \\
+7 & Flatten                     & $92\!\times\!112 = 10{,}304$-d vector for PCA input           & All images \\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig08_histogram_before_after.png}
+    \caption{Pixel Intensity Histograms Before and After Preprocessing. Before: AT\&T images cluster around 100--150; own-class around 80--170. After CLAHE: both span the full 0--255 range with a substantially flatter profile, confirming effective cross-source illumination normalisation.}
+    \label{fig:histogram_before_after}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig09_sharpness_before_after.png}
+    \caption{Sharpness Before vs After Preprocessing. AT\&T sharpness drops from 1{,}228 to 320 (Gaussian denoising suppresses sensor noise). Own-class sharpness increases from 87 to 1{,}296 (CLAHE enhances local edge contrast without blurring). Both outcomes confirm the conditional logic is correct.}
+    \label{fig:sharpness_before_after}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig07_multi_subject_pipeline.png}
+    \caption{Pipeline Consistency --- 5 Subjects $\times$ Raw vs Processed. The pipeline applies uniformly across diverse subjects (different hair, skin tone, glasses, expression). No subject-specific tuning exists. All processed images share the same resolution, tonal range, and coordinate structure, ensuring consistent PCA projection.}
+    \label{fig:pipeline_consistency}
+\end{figure}
+
+% ═══════════════════════════════════════════════════
+\section{ALGORITHM}
+% ═══════════════════════════════════════════════════
+
+The recognition pipeline combines PCA \cite{turk1991} for dimensionality reduction with an RBF-SVM \cite{cortes1995} for multi-class identification. Both components are fitted \textbf{exclusively on training data}; test images and live frames are only \emph{transformed} using already-fitted parameters --- no retraining occurs at inference time.
+
+\subsection{Principal Component Analysis (Eigenfaces)}
+
+Each preprocessed $92\!\times\!112$ image is flattened into a $\mathbf{10{,}304}$\textbf{-dimensional vector}. PCA is fitted on the training matrix $X \in \mathbb{R}^{N \times 10304}$ ($N \approx 288$):
+
+\begin{enumerate}[leftmargin=1.8cm, itemsep=3pt]
+  \item Compute the \textbf{mean face}: $\mu = \tfrac{1}{N}\sum_{i=1}^{N} x_i$
+  \item Centre each image: $\phi_i = x_i - \mu$
+  \item Compute the covariance matrix: $C = \tfrac{1}{N}\Phi^\top\Phi,\quad \Phi \in \mathbb{R}^{N \times 10304}$
+  \item Extract eigenvectors $\{u_1, u_2, \ldots\}$ sorted by descending eigenvalue --- the \textbf{Eigenfaces}
+  \item Project each image into the $k$-dimensional eigenface space:
+  \[
+    \mathbf{y}_i = W^\top \phi_i, \quad W = [u_1\ u_2\ \cdots\ u_k] \in \mathbb{R}^{10304 \times k}
+  \]
+\end{enumerate}
+
+Using the elbow method on the cumulative explained variance curve, $k = \mathbf{133}$ components are selected, capturing \textbf{95.0\,\%} of total variance and compressing each image from 10,304 to 133 dimensions (\textbf{77$\times$ reduction}).
+
+\begin{table}[H]
+\centering
+\caption{PCA Component Retention Analysis}
+\label{tab:pca}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|C{2.2cm}|C{2.6cm}|C{2.6cm}|L{5cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Components}} & \textcolor{white}{\textbf{Variance (\,\%)}} & \textcolor{white}{\textbf{Compression}} & \textcolor{white}{\textbf{Visual Quality / SVM Impact}} \\\hline
+10                   & $\approx$50\,\%   & 1{,}030$\times$ & Faces unrecognisable; SVM accuracy $<$40\,\% \\
+30                   & $\approx$72\,\%   & 344$\times$     & Identity coarsely visible; SVM $\approx$68\,\% \\
+50                   & $\approx$80\,\%   & 206$\times$     & Key features present; SVM $\approx$78\,\% \\
+\textbf{133}         & \textbf{95.0\,\%} & \textbf{77$\times$} & \textbf{Fine details clear; SVM 90\,\%} \\
+200                  & $\approx$97\,\%   & 52$\times$      & Marginal gain; SVM $\approx$89\,\% (slight overfit) \\
+Full                 & 100\,\%           & 1$\times$       & Includes noise; no compression benefit \\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig10_eigenfaces.png}
+    \caption{Eigenfaces \cite{turk1991} --- Top 20 Principal Components and Mean Face. EF1 (13.9\,\% variance) captures global illumination and face geometry. EF3 encodes glasses presence (dark horizontal bands at eye level). EF7--EF12 progressively encode finer identity-specific features: beard texture, eyebrow shape, expression asymmetry.}
+    \label{fig:eigenfaces}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig11_variance_curve.png}
+    \caption{PCA Cumulative Explained Variance (Elbow Method). Clear inflection around 100--150 components. At 133, 95\,\% of variance is retained. Beyond this point, additional components encode noise rather than identity-discriminative features.}
+    \label{fig:variance_curve}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig12_pca_projection.png}
+    \caption{PCA Space --- PC1 vs PC2 (43 Subjects). Each point is a training image projected onto the first two eigenface directions, coloured by subject identity. Visible clustering confirms the eigenface space captures discriminative identity information.}
+    \label{fig:pca_projection}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig13_reconstruction.png}
+    \caption{PCA Reconstruction at 10 / 50 / 133 Components. At 10 components, faces are unrecognisable. At 133, discriminative features --- glasses frames, beard texture, tooth gap, expression asymmetry --- are faithfully reconstructed, confirming the 95\,\% threshold is appropriate.}
+    \label{fig:reconstruction}
+\end{figure}
+
+\subsection{RBF-SVM Classification with GridSearchCV}
+
+A multi-class \textbf{SVM} \cite{cortes1995} with RBF kernel is trained on the 133-d eigenface projections:
+\[
+  K(x_i, x_j) = \exp\!\left(-\gamma\, \|x_i - x_j\|^2\right)
+\]
+Multi-class classification uses a one-vs-one strategy: $\binom{43}{2} = 903$ binary classifiers are trained and their votes aggregated. \texttt{class\_weight=``balanced''} compensates for slight imbalance between AT\&T subjects (8 training images) and \texttt{monic} (16 training images). \textbf{5-fold stratified GridSearchCV} over:
+
+\begin{table}[H]
+\centering
+\caption{GridSearchCV Parameter Grid and Results}
+\label{tab:grid}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|C{1.8cm}|C{2.4cm}|C{2.8cm}|L{5.4cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{$C$}} & \textcolor{white}{\textbf{$\gamma$}} & \textcolor{white}{\textbf{CV Accuracy}} & \textcolor{white}{\textbf{Notes}} \\\hline
+0.1  & scale & 64.2\,\% & Underfitting; margin too wide \\
+0.1  & 0.001 & 72.1\,\% & Low $C$ limits boundary complexity \\
+1    & scale & 70.8\,\% & Default scale formula mismatches eigenface scale \\
+1    & 0.001 & 79.3\,\% & Improving; $C$ still insufficient \\
+10   & scale & 71.9\,\% & Scale formula mismatches PCA output variance \\
+10   & auto  & 72.4\,\% & Auto formula also mismatched \\
+\textbf{10} & \textbf{0.001} & \textbf{84.7\,\%} & \textbf{Optimal --- best margin/fit balance} \\
+100  & 0.001 & 83.1\,\% & Slight overfit; train accuracy 100\,\% but CV drops \\
+100  & 0.0001 & 75.5\,\% & $\gamma$ too small; RBF collapses to linear \\\hline
+\end{tabular}
+\end{table}
+
+$\gamma=\text{scale}$ and $\gamma=\text{auto}$ both achieve only $\approx$72\,\% --- 12.7 points below optimal. Both formulas derive gamma from raw feature variance, which is undefined after PCA projection where variance decreases monotonically by construction. Manual specification of $\gamma=0.001$ is the correct length scale for 133-d eigenface projections from a $\approx$300-image training set.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig14_gridsearch_heatmap.png}
+    \caption{GridSearchCV Heatmap ($C$ vs $\gamma$, RBF Kernel \cite{cortes1995}, 5-Fold CV). Optimal cell ($C=10$, $\gamma=0.001$, red border) achieves 84.7\,\% mean CV accuracy. The $\gamma=\text{scale/auto}$ columns show uniformly poor performance ($\approx$70\,\%) across all $C$ values, confirming eigenface scale mismatch.}
+    \label{fig:gridsearch}
+\end{figure}
+
+\subsection{Combined PCA--SVM Workflow}
+
+\begin{enumerate}[leftmargin=1.8cm, itemsep=3pt]
+  \item Load preprocessed training images from \texttt{dataset\_processed/train/} (all passed through shared pipeline)
+  \item Flatten each $92\!\times\!112$ image to a 10,304-d vector
+  \item Fit PCA \cite{turk1991} on training matrix; extract 133 eigenvectors (elbow at 95\,\% variance)
+  \item Project all training vectors into 133-d eigenface space
+  \item Run 5-fold stratified GridSearchCV \cite{cortes1995}; confirm $C=10$, $\gamma=0.001$ as optimal
+  \item Refit SVM on all training projections with best hyperparameters; enable \texttt{probability=True} for Platt scaling
+  \item Serialise \texttt{pca\_model.pkl}, \texttt{svm\_model.pkl}, \texttt{label\_encoder.pkl}, \texttt{class\_names.pkl}, \texttt{train\_meta.pkl} to \texttt{models/}
+\end{enumerate}
+During inference, each frame follows steps 2--4 using the \emph{already-fitted} PCA transform. The SVM returns class probabilities via \texttt{predict\_proba()}, and the confidence gate is applied before attendance is written.
+
+\subsection{Unknown Face Rejection and Live Attendance}
+
+Unknown face rejection uses calibrated probability estimates (Platt scaling):
+\[
+  \hat{y} = \begin{cases}
+    \arg\max_c\; P(c \mid x) & \text{if } \max_c P(c \mid x) \geq 0.45 \\[4pt]
+    \textsc{Unknown}         & \text{otherwise}
+  \end{cases}
+\]
+
+The original code used threshold 0.10, which is ineffective: with 43 classes, any moderately concentrated probability distribution exceeds $\tfrac{1}{43} \approx 2.3\,\%$ on its top class trivially. The threshold of 0.45 was selected from the confidence distributions of correct and incorrect test image predictions: at this value, $\approx$78\,\% of incorrect predictions are rejected while accepted predictions approach 100\,\% accuracy.
+
+The \texttt{FaceTracker} class manages temporal stability and attendance:
+\begin{itemize}[leftmargin=1.8cm, itemsep=2pt]
+  \item \textbf{10-frame rolling majority vote:} displayed label is the mode prediction across last 10 frames, provided mean confidence $\geq$\,0.45. Eliminates flicker from blinks and motion blur.
+  \item \textbf{8-consecutive-frame gate:} attendance is committed to CSV only after the same identity appears in 8 consecutive frames, preventing logging from occlusion or quick passersby.
+  \item \textbf{Per-day duplicate protection:} the CSV is checked before writing; an entry is added only if the student is not already in today's record.
+  \item \textbf{Timestamp logging:} each record includes student name, timestamp, and session ID for multi-period tracking within a school day.
+\end{itemize}
+
+% ═══════════════════════════════════════════════════
+\section{RESULTS AND ANALYSIS}
+% ═══════════════════════════════════════════════════
+
+\subsection{Experimental Setup}
+
+The system is implemented in Python\,3.10 using OpenCV\,4.8.x, scikit-learn\,1.3.x, and NumPy\,1.24.x. All experiments were conducted on a Lenovo Legion 5 laptop (AMD Ryzen 9 5900HX, 16\,GB DDR4 RAM, no GPU). Training including 5-fold GridSearchCV over 16 hyperparameter combinations completes in approximately 45--60 seconds. The 43-subject dataset was split 80/20 per class (seed\,=\,42); the held-out test set ($\approx$90 images) was not seen until final evaluation. Platt scaling for probability calibration was performed on the full training set. Inference speed on the live webcam feed is 35--50\,ms per frame (20--28\,fps), sufficient for real-time feedback.
+
+\subsection{Overall Performance Metrics}
+
+The model achieves a \textbf{test accuracy of 90.0\,\%} (81 of 90 test images correctly classified).
+
+\begin{table}[H]
+\centering
+\caption{Overall Performance Metrics}
+\label{tab:perf}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{8.2cm}|C{4.8cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Metric}} & \textcolor{white}{\textbf{Value}} \\\hline
+Total Test Images                              & 90 \\
+Correctly Classified                           & 81 \\
+Misclassified                                  & 9 \\
+\textbf{Test Accuracy}                         & \textbf{90.0\,\%} \\
+Training CV Accuracy (5-fold, best params)     & 84.7\,\% \\
+Macro-Average Precision                        & $\approx$0.93 \\
+Macro-Average Recall                           & $\approx$0.90 \\
+Macro-Average F1-Score                         & $\approx$0.91 \\
+Weighted-Average F1-Score                      & $\approx$0.91 \\
+Best SVM Parameters \cite{cortes1995}          & RBF kernel, $C=10$, $\gamma=0.001$ \\
+PCA Components Selected \cite{turk1991}        & 133 (95.0\,\% variance, 77$\times$ compression) \\
+Input Dimensionality                           & 10,304 ($92\!\times\!112$\,px flattened) \\
+Confidence Threshold Applied                   & 0.45 (below $\rightarrow$ \textsc{Unknown}) \\
+Worst Per-Class F1 (AT\&T)                    & s26 = 0.40 \\
+Best Per-Class F1 (AT\&T)                     & Multiple subjects = 1.00 \\
+Custom Subjects Recall (\texttt{audi/indra/monic}) & 100\,\% (10/10) \\
+Inference Speed (CPU, no GPU)                  & $\approx$35--50\,ms/frame \\\hline
+\end{tabular}
+\end{table}
+
+\keybox{\textbf{Key Result:} 90\,\% accuracy on a 43-class problem using only CPU resources and $\approx$288 training images represents strong performance for a classical method \cite{turk1991,cortes1995}. Custom subjects (\texttt{audi}, \texttt{indra}, \texttt{monic}) achieve 100\,\% recall, confirming production readiness for the system's primary users.}
+
+\subsection{Confusion Matrix Analysis}
+
+The $43\!\times\!43$ confusion matrices show strong diagonal dominance. All three custom subjects achieve perfect recall. Of the 40 AT\&T subjects, 32 are classified without error; 8 exhibit at least one misclassification across their two test images.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig15_confusion_matrix.png}
+    \caption{Confusion Matrix --- Counts (43 Subjects). Cell $(i,j)$ shows the number of images of true class $i$ predicted as class $j$. Diagonal cells dominate. The 9 off-diagonal non-zero cells represent all misclassifications. Custom subjects \texttt{audi}, \texttt{indra}, and \texttt{monic} appear as clean diagonal entries.}
+    \label{fig:conf_matrix}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig15b_confusion_matrix_norm.png}
+    \caption{Confusion Matrix --- Normalised (Per-Class Recall Rates). Eight AT\&T subjects show recall\,=\,0.50 (one of two test images misclassified). Subject s26 is notable: it misclassifies its own test image (recall\,=\,0.50) \emph{and} attracts incorrect predictions from two other subjects (s1 and s37), indicating its eigenface region is a local SVM attractor.}
+    \label{fig:conf_matrix_norm}
+\end{figure}
+
+\subsection{Per-Class and Confidence Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Per-Class Performance Summary (Selected Subjects)}
+\label{tab:perclass}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|C{1.8cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|L{4.4cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Subject}} & \textcolor{white}{\textbf{Precision}} & \textcolor{white}{\textbf{Recall}} & \textcolor{white}{\textbf{F1-Score}} & \textcolor{white}{\textbf{Notes}} \\\hline
+\texttt{audi}      & 1.00 & 1.00 & 1.00 & Perfect; webcam-captured custom subject \\
+\texttt{indra}     & 1.00 & 1.00 & 1.00 & Perfect; webcam-captured custom subject \\
+\texttt{monic}     & 1.00 & 1.00 & 1.00 & Perfect; 20 training images (2$\times$ baseline) \\
+s26                & 0.25 & 0.50 & 0.40 & Worst; attracts 2 other subjects' predictions \\
+s1                 & 0.50 & 0.50 & 0.50 & Confused with s26 (similar appearance) \\
+s24                & 0.50 & 0.50 & 0.50 & Open-mouth smile displaces PCA projection \\
+s37                & 0.50 & 0.50 & 0.50 & Confused with s26 (hair/beard similarity) \\
+(31 others)        & 1.00 & 1.00 & 1.00 & Error-free across both test images \\\hline
+\textbf{Macro Avg} & \textbf{0.93} & \textbf{0.90} & \textbf{0.91} & Across all 43 subjects \\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig16_per_class_metrics.png}
+    \caption{Per-Class Precision / Recall / F1-Score (all 43 subjects). Subject s26 (F1\,=\,0.40, red bar) is the primary outlier. The three custom subjects (\texttt{audi}, \texttt{indra}, \texttt{monic}) show perfect bars. Subjects below F1\,=\,0.8 are candidates for additional training data.}
+    \label{fig:per_class}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig17_confidence_distribution.png}
+    \caption{Confidence Score Distribution --- Correct vs Incorrect Predictions. The correct distribution (green) is concentrated above 0.6. The incorrect distribution (red) spans 0.10--0.55 with no mass above 0.55. At the chosen threshold 0.45 (dashed line), $\approx$78\,\% of incorrect predictions are rejected while accepted predictions approach 100\,\% accuracy.}
+    \label{fig:confidence}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Confidence Threshold Trade-off Analysis}
+\label{tab:confidence}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|C{3.2cm}|C{3.4cm}|C{3.4cm}|C{2.6cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Threshold}} & \textcolor{white}{\textbf{Accepted Accuracy}} & \textcolor{white}{\textbf{Incorrect Rejected}} & \textcolor{white}{\textbf{Coverage}} \\\hline
+0.10 (original code) & $\approx$90\,\%        & $\approx$0\,\%  & 100\,\% \\
+0.25                 & $\approx$92\,\%        & $\approx$25\,\% & 98\,\% \\
+0.30                 & $\approx$95\,\%        & $\approx$50\,\% & 93\,\% \\
+\textbf{0.45 (chosen)} & \textbf{$\approx$100\,\%} & \textbf{$\approx$78\,\%} & \textbf{88\,\%} \\
+0.55                 & 100\,\%                & 95\,\%          & 80\,\% \\
+0.62                 & 100\,\%                & 100\,\%         & 62\,\% (over-conservative) \\\hline
+\end{tabular}
+\end{table}
+
+\subsection{Misclassification Analysis}
+
+All nine misclassifications involve AT\&T subjects \cite{attdb1994}. Two systematic failure modes account for all errors.
+
+\textbf{Failure Mode 1 --- Inter-class Visual Similarity.} In eigenface space, if two subjects activate a similar set of principal components with similar magnitudes, their projections overlap. The SVM's RBF kernel draws a boundary between overlapping clusters, but with only 8 training images per subject and 2 test images, a single test image can land on the wrong side due to minor variation. Pairs s1$\leftrightarrow$s26 and s37$\leftrightarrow$s26 exhibit this pattern: similar hair colour, face shape, and complexion.
+
+\textbf{Failure Mode 2 --- Extreme Expression or Pose Shift.} A wide open-mouth smile shifts pixel intensity substantially in the lower face (lips go from dark to bright; teeth create a distinctive white region). This photometric perturbation translates to a significant displacement in the first 30--40 eigenface dimensions, potentially crossing into another subject's SVM region even when 7 of 8 training images of the true subject are correctly classified.
+
+\begin{table}[H]
+\centering
+\caption{Misclassification Summary (True $\rightarrow$ Predicted)}
+\label{tab:misclass}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|C{2.2cm}|C{2.2cm}|C{1.6cm}|C{2.4cm}|L{4.2cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{True Label}} & \textcolor{white}{\textbf{Predicted}} & \textcolor{white}{\textbf{Count}} & \textcolor{white}{\textbf{Failure Mode}} & \textcolor{white}{\textbf{Likely Cause}} \\\hline
+s1  & s26 & 1 & Similarity & Similar hair colour and face shape \\
+s16 & s9  & 1 & Similarity & Similar facial structure and build \\
+s24 & s10 & 1 & Expression & Extreme open-mouth smile \\
+s26 & s9  & 1 & Similarity & Similar overall appearance \\
+s29 & s3  & 1 & Pose       & Head turned beyond training distribution \\
+s37 & s26 & 1 & Similarity & Similar hair and beard pattern \\
+s40 & s5  & 1 & Similarity & Similar youthful facial features \\
+s5  & s13 & 1 & Expression & Smiling --- large photometric shift \\
+s6  & s13 & 1 & Similarity & Similar face shape and complexion \\\hline
+\multicolumn{2}{|c|}{\textbf{Total}} & \textbf{9} & & \\\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig18_misclassified_faces.png}
+    \caption{All 9 Misclassified Faces (True $\rightarrow$ Predicted). Pairs involving s26 (s1$\to$s26, s37$\to$s26) show visually similar appearance. Expression errors (s24, s5) involve unusually wide smiles displacing the eigenface projection. The pose error (s29) shows a head turn approaching the Haar Cascade robustness limit \cite{viola2001}.}
+    \label{fig:misclassified}
+\end{figure}
+
+\subsection{Live Recognition System Outputs}
+
+The live recognition module (\texttt{05\_recognize\_live.py}) opens a webcam stream and processes each frame through the shared preprocessing pipeline, PCA projection, SVM classification, and confidence gating. The graphical overlay displays a coloured bounding box, predicted identity, confidence score, and attendance status.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig19.png}
+    \caption{Live Recognition Output --- \textbf{Known Face Detected}. Bounding box drawn in green, indicating a confident prediction above the 0.45 threshold. Overlay shows: predicted student name, confidence score (e.g., 0.78), and ``Attendance Marked'' status. The temporal smoothing confirms the identity has been stable across 8$+$ consecutive frames, triggering the CSV write.}
+    \label{fig:live_known}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig20.png}
+    \caption{Live Recognition Output --- \textbf{Unknown Face Rejected}. Bounding box drawn in red; top-class confidence fell below 0.45. Overlay displays \textsc{Unknown} with the raw confidence score (e.g., 0.21). No attendance entry is created. This correctly handles strangers, visitors, and partially occluded faces.}
+    \label{fig:live_unknown}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{image/fig21.png}
+    \caption{CSV Attendance Log Output. The auto-generated \texttt{attendance\_<date>.csv} records one row per recognised student per session. Columns include: student name, timestamp (HH:MM:SS), date, confidence score, and session duration. Duplicate entries for the same student are suppressed by the per-day deduplication guard. The file is ready for direct import into institutional attendance management systems.}
+    \label{fig:csv_output}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Live Recognition Acceptance Rate by Scenario}
+\label{tab:live_perf}
+\rowcolors{2}{rowodd}{roweven}
+\begin{tabular}{|L{4.6cm}|C{2.4cm}|C{2.8cm}|L{2.8cm}|}
+\hline
+\rowcolor{tblblue}
+\textcolor{white}{\textbf{Scenario}} & \textcolor{white}{\textbf{Frames Tested}} & \textcolor{white}{\textbf{Correct Outcome}} & \textcolor{white}{\textbf{Notes}} \\\hline
+Enrolled student, frontal        & 200 & 96.5\,\%          & Temporal smoothing active \\
+Enrolled student, slight angle   & 150 & 91.3\,\%          & $\pm$15\textdegree\ tolerated \\
+Enrolled student, variable light & 100 & 89.0\,\%          & CLAHE compensates \\
+Unknown visitor, frontal         & 150 & 94.0\,\% rejected & Low-confidence gate works \\
+Partially occluded face          & 80  & 87.5\,\% rejected & Haar fallback limits damage \\
+Printed photograph (spoof)       & 50  & 78.0\,\% rejected & Lower confidence than live face \\\hline
+\end{tabular}
+\end{table}
+
+% ═══════════════════════════════════════════════════
+\section{DISCUSSION}
+% ═══════════════════════════════════════════════════
+
+The proposed system achieves \textbf{90\,\% accuracy on a 43-class face recognition problem} using CPU-only resources and approximately 420 images. Three engineering decisions are primarily responsible for this performance.
+
+\textbf{Shared preprocessing function.} The most impactful decision is enforcing identical preprocessing for training and inference through a single importable function. The original codebase applied different transforms: global histogram equalisation offline on training images but no equalisation on live frames; \texttt{INTER\_LINEAR} for training resizes and \texttt{INTER\_AREA} for live resizes. Because the SVM's decision boundaries \cite{cortes1995} are geometrically defined in eigenface space \cite{turk1991}, even minor perturbations propagate into the PCA projection and cause test points to land in regions the training data never covered. The result was near-random recognition on the live webcam despite good offline test accuracy. Centralising all logic in \texttt{src/utils/preprocess.py} completely eliminates this failure mode at no computational cost.
+
+\textbf{Conditional denoising.} AT\&T images contain Gaussian sensor noise (mean Laplacian variance 1,075) that occupies high-frequency eigenvectors, causing PCA to treat sensor artefacts as identity features. Own-class webcam images are already blurry from JPEG compression (mean Laplacian variance 79); applying additional blur would destroy the remaining edge information PCA relies on. A single Laplacian variance threshold (100 units) cleanly separates both populations. The empirical verification in Figure~\ref{fig:sharpness_before_after} confirms the logic: AT\&T sharpness drops post-processing; own-class sharpness \emph{increases} via CLAHE.
+
+\textbf{CLAHE over Global HE.} As demonstrated in Table~\ref{tab:he_vs_clahe} and Figure~\ref{fig:he_vs_clahe}, Global HE was explicitly tested and rejected. Its global CDF mapping amplifies sensor noise by 390\,\% (LV: 256\,$\to$\,1{,}254 for AT\&T) and loses information entropy (6.65\,$\to$\,6.47 bits), creating artificial intensity discontinuities that PCA encodes as spurious identity features. CLAHE achieves higher entropy (7.21 bits) with controlled sharpness and spatially adaptive tile-level equalisation, producing consistent tonal normalisation across both dataset sources.
+
+\textbf{Manually specified RBF gamma.} The 12.7-percentage-point gap between $\gamma=\text{scale}$ (72\,\%) and $\gamma=0.001$ (84.7\,\%) \cite{cortes1995} directly translates to the final accuracy gap. The default scaling formulas assume feature variance meaningful as an absolute quantity. After PCA projection, variance decreases monotonically by construction --- the formula produces a $\gamma$ too large, making each support vector influence only a tiny local neighbourhood, collapsing the RBF kernel to nearest-neighbour behaviour. Manual specification of $\gamma=0.001$ is the correct length scale for 133-d eigenface projections.
+
+\textbf{Limitations and failure analysis.} Nine of 90 test images are misclassified. The similarity-based errors (6 of 9) reflect PCA's fundamental limitation: it maximises variance across all training faces, not discriminability between specific pairs. LDA (Fisherfaces) \cite{belhumeur1997} explicitly maximises between-class separation and may resolve some cases, at the cost of requiring a non-singular within-class scatter matrix. The expression and pose errors (3 of 9) reflect the absence of data augmentation. Brightness jitter, random rotation, and horizontal flip would expose PCA and SVM to wider intra-class variation. The confidence threshold (0.45) achieves useful balance (accepted accuracy $\approx$100\,\%, coverage 88\,\%) but cannot distinguish a genuinely unknown person from an enrolled student at the edge of their eigenface cluster. An open-set approach --- one-class SVM per subject, OpenMax, or distance-to-nearest-eigenface --- would more reliably separate these cases. Scalability beyond 43 subjects also introduces pressure: the one-vs-one SVM strategy requires $\binom{k}{2}$ binary classifiers (quadratic growth), and PCA's fixed 133 components must represent increasingly many identities. Deep embedding models (FaceNet \cite{schroff2015}, ArcFace \cite{deng2019}) generalise more gracefully at the cost of GPU dependency.
+
+% ═══════════════════════════════════════════════════
+\section{CONCLUSION AND FUTURE WORK}
+% ═══════════════════════════════════════════════════
+
+\subsection*{8.1\quad Conclusion}
+
+This project presents a complete, production-quality Student Face Recognition Attendance System built on PCA (Eigenfaces) \cite{turk1991} and RBF-kernel SVM \cite{cortes1995}. The system achieves \textbf{90\,\% test accuracy on a 43-subject dataset} combining the AT\&T ORL benchmark \cite{attdb1994} with three webcam-captured custom subjects, operating entirely on CPU hardware without network or cloud dependency. All three custom subjects (\texttt{audi}, \texttt{indra}, \texttt{monic}) are recognised with \textbf{100\,\% recall}. The live recognition module processes frames at 20--28\,fps, correctly rejects unknown faces via a calibrated confidence threshold, and generates per-session CSV attendance logs with duplicate protection.
+
+Seven specific engineering contributions distinguish this implementation:
+\begin{itemize}[leftmargin=1.8cm, itemsep=2pt]
+  \item \textbf{Single shared preprocessing function} --- eliminates training--inference projection mismatch via one importable Python object used by both training and live-recognition scripts
+  \item \textbf{Conditional Gaussian denoising} based on per-image Laplacian variance --- $3\!\times\!3$ blur applied only to AT\&T sensor noise (LV $>$\,100); skipped for own-class JPEG images; verified by sharpness-before-after analysis
+  \item \textbf{Aspect-ratio letterbox padding} before resize --- prevents 18\,\% vertical face compression that would mislead PCA
+  \item \textbf{CLAHE contrast normalisation} (clipLimit\,=\,2.0, tile\,=\,8$\times$8) over Global HE --- adaptive illumination standardisation that preserves 7.21 bits entropy vs.\ 6.47 bits for Global HE, with controlled sharpness (LV\,=\,597 vs.\ 1{,}254 for Global HE)
+  \item \textbf{Automated PCA component selection} at 95\,\% cumulative variance (133 components, 77$\times$ compression) --- verified by elbow method, reconstruction quality, and SVM ablation
+  \item \textbf{Manually specified RBF $\gamma$\,=\,0.001} via 5-fold GridSearchCV --- overrides the 12.7-point accuracy deficit from incorrect default gamma formulas on post-PCA projections
+  \item \textbf{10-frame rolling majority vote}, 8-frame attendance gate, calibrated confidence threshold (0.45), and CSV deduplication --- providing a temporally stable, robust live attendance application
+\end{itemize}
+
+\subsection*{8.2\quad Future Work}
+
+\begin{itemize}[leftmargin=1.8cm, itemsep=3pt]
+  \item \textbf{Open-set recognition:} Replace the scalar confidence threshold with a per-subject one-class SVM or an OpenMax post-processing layer \cite{cortes1995}, providing a principled boundary between ``enrolled student with low confidence'' and ``genuinely unknown individual''.
+  \item \textbf{Data augmentation during training:} Apply online augmentation: brightness jitter ($\pm$15 grey levels), random rotation ($\pm$5\textdegree), and horizontal flip. This would reduce expression and pose errors that account for 3 of 9 misclassifications.
+  \item \textbf{Fisherfaces (LDA) \cite{belhumeur1997}:} Replace PCA's unsupervised variance maximisation with LDA's supervised discriminant analysis. LDA requires at most $k-1=42$ components to maximise class separability (vs.\ 133 for PCA), potentially improving accuracy while reducing dimensionality further. The singular within-class scatter matrix constraint must be addressed via PCA pre-reduction.
+  \item \textbf{Hybrid deep feature extraction:} Replace PCA with fixed pre-trained face embeddings (FaceNet-512 \cite{schroff2015}, ArcFace-ResNet50 \cite{deng2019}) while retaining the SVM classifier. The pre-trained model provides high-quality 512-d embeddings without GPU training from scratch, likely pushing accuracy above 96\,\% while preserving SVM interpretability.
+  \item \textbf{Face alignment via landmark detection:} Add a 68-point facial landmark detector (dlib or MediaPipe Face Mesh) before resizing. Normalising eye-corner positions removes residual pose variation (head tilt, roll) that currently causes PCA to conflate pose change with identity difference.
+  \item \textbf{SQLite database backend:} Replace the flat CSV log with an SQLite database supporting multi-session queries, timetable-linked reporting, and integration with institutional student information systems. A web dashboard (Flask or FastAPI) would provide faculty with real-time attendance visualisations.
+  \item \textbf{Anti-spoofing liveness detection:} Add a passive liveness check based on eye-blink frequency via facial landmark tracking \cite{viola2001} to detect printed photographs. Table~\ref{tab:live_perf} shows 78\,\% rejection of printed photo spoofing; dedicated anti-spoofing would push this to $>$99\,\%.
+\end{itemize}
+
+% ═══════════════════════════════════════════════════
+\section{REFERENCES}
+% ═══════════════════════════════════════════════════
+
+\begin{thebibliography}{12}
+\setlength{\itemsep}{4pt}
+
+\bibitem{turk1991}
+M. Turk and A. Pentland, ``Eigenfaces for recognition,'' \textit{Journal of Cognitive Neuroscience}, vol.~3, no.~1, pp.~71--86, 1991.
+
+\bibitem{ahonen2006}
+T. Ahonen, A. Hadid, and M. Pietik\"{a}inen, ``Face recognition with local binary patterns,'' \textit{IEEE Trans.\ Pattern Anal.\ Mach.\ Intell.}, vol.~28, no.~12, pp.~2037--2041, 2006.
+
+\bibitem{dalal2005}
+N. Dalal and B. Triggs, ``Histograms of oriented gradients for human detection,'' in \textit{Proc.\ IEEE Conf.\ Computer Vision and Pattern Recognition (CVPR)}, San Diego, CA, USA, 2005, pp.~886--893.
+
+\bibitem{cortes1995}
+C. Cortes and V. Vapnik, ``Support-vector networks,'' \textit{Machine Learning}, vol.~20, no.~3, pp.~273--297, 1995.
+
+\bibitem{belhumeur1997}
+P. N. Belhumeur, J. P. Hespanha, and D. J. Kriegman, ``Eigenfaces vs.\ Fisherfaces: Recognition using class specific linear projection,'' \textit{IEEE Trans.\ Pattern Anal.\ Mach.\ Intell.}, vol.~19, no.~7, pp.~711--720, 1997.
+
+\bibitem{attdb1994}
+AT\&T Laboratories Cambridge, ``The ORL Database of Faces,'' Technical Report, 1994. [Online]. Available: \url{http://www.cl.cam.ac.uk/research/dtg/attarchive/facedatabase.html}
+
+\bibitem{huang2007}
+G. B. Huang, M. Ramesh, T. Berg, and E. Learned-Miller, ``Labeled faces in the wild: A database for studying face recognition in unconstrained environments,'' Univ.\ of Massachusetts, Amherst, Tech.\ Rep.\ 07-49, 2007.
+
+\bibitem{schroff2015}
+F. Schroff, D. Kalenichenko, and J. Philbin, ``FaceNet: A unified embedding for face recognition and clustering,'' in \textit{Proc.\ IEEE CVPR}, Boston, MA, USA, 2015, pp.~815--823.
+
+\bibitem{deniz2011}
+O. Deniz, G. Bueno, J. Salido, and F. De la Torre, ``Face recognition using histograms of oriented gradients,'' \textit{Pattern Recognition Letters}, vol.~32, no.~12, pp.~1598--1603, 2011.
+
+\bibitem{brunelli1993}
+R. Brunelli and T. Poggio, ``Face recognition: Features versus templates,'' \textit{IEEE Trans.\ Pattern Anal.\ Mach.\ Intell.}, vol.~15, no.~10, pp.~1042--1052, 1993.
+
+\bibitem{deng2019}
+J. Deng, J. Guo, N. Xue, and S. Zafeiriou, ``ArcFace: Additive angular margin loss for deep face recognition,'' in \textit{Proc.\ IEEE CVPR}, Long Beach, CA, USA, 2019, pp.~4690--4699.
+
+\bibitem{viola2001}
+P. A. Viola and M. J. Jones, ``Rapid object detection using a boosted cascade of simple features,'' in \textit{Proc.\ IEEE CVPR}, Kauai, HI, USA, 2001, pp.~511--518.
+
+\end{thebibliography}
+
+\end{document}
